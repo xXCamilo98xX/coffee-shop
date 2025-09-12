@@ -1,12 +1,13 @@
-@startuml clasescoffeshop
+@startuml classcoffeshoop
 
-class Usuario {
-    - id: int
-    - nombre: String
-    - correoCorporativo: String
-    + iniciarSesion(): boolean
+class usuario {
+    - id:int
+    - nombre: string
+    - correoCorporativo:string
+    + iniciarSesion():boolean
+    
+    } 
 
-}
 
 class Estudiante{
     + realizarpedido(menu:Menu, items: list<item>, metodoPago:string):pedido
@@ -14,49 +15,49 @@ class Estudiante{
 
 
 class AdministradorCafeteria{
-    + gestionarMenu (): void    "void es que no devuelve nada"
-    + actualizarTiempoEntrega (pedido: Pedido, tiempo: int): void 
+    + realizarpedido(): void 
+    ' void es un metodo principal que no devuleve nada ' 
+    + actualizarTiempoEntrega(pedido:Pedido, tiempo: int): void
 }
 
-class Menu{
-    - id: int  "- Atributos son privados "
-    - fecha: Date
-    - items: List<item>
-    + mostrar (): void 
+class menu{
+    - id: init
+    - fecha: date
+    -items: list<item>
+    + mostrar(): void
 }
 
-class Item{
-    - id: int
-    - nombre: String 
+class item{
+    - id: init
+    - nombre: string
     - precio: double
-    - cantidad: int 
-    + getPrecio(): double "double cifras grandes"
+    - cantidad: init
+    + getPrecio(): double
+    ' double significa que va a manejar cifras muy grande donde nos permite manejar numeros mas poderoso'
 }
 
 class Pedido{
-    - id: int
-    - fechaHora: Date
-    - estado: String 
-    - tiempoEstimado: int
+    - id: init
+    - fechaHora:date
+    - estado: string
+    - tiempoEstimado: init
     + confirmar(): void
-    + entregar (): void 
-    + cancelar (): void 
+    + entregar(): void
+    + cancelar(): void
 }
 
-class Notificaciones{
-    - id: int
-    - mensaje: String
-    - fechaEnvio: Date
-    + enviar(usuario: Usuario): void  
+class notificaciones{
+    - id: init
+    - mensaje: string
+    - fechaEnvio: date
+    + enviar(usuario:Usuario): void
 }
 
 usuario <|-- Estudiante
-usuario <|-- AdminstradorCafeteria
-menu "1" --> "*" item
-estudiante "1" --> "*" Pedido 
-pedido "1" --> "*" item
-pedido --> Notificacion
-
-
+usuario <|-- AdministradorCafeteria
+menu"1" -->"*" item
+Estudiante "1" --> "*"Pedido
+Pedido "1" --> "*" item
+Pedido --> notificaciones
 
 @enduml

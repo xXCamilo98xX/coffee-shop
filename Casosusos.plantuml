@@ -1,15 +1,17 @@
 @startuml casoscoffeshop
-left to right direction 
-actor "Estudiante" as est 
-actor "Administrador cafeteria" as admin
-actor "Cajero" as cajero
+left to right direction
+actor "Estudiante" as est
+actor "Administrador cafeteria" as admin 
+actor "cajero" as cajero
 
 
-rectangle "sistema de pedidos coffeshop" {
-    usecase "Iniciar sesión" as UC1
-    usecase "Realizar pedido" as UC2
-    usecase "Eliminar producto" as UC3
-    usecase "Actualizar inventario" as UC4
+rectangle "sistema de pedidos coffeshop"{
+    usecase "iniciar sesion " as UC1
+    usecase "Realizar Pedido" as UC2
+    usecase "listar Pedidos" as UC3
+    usecase "Eliminar Producto" as UC4
+    usecase "Actualizar Inventario" as UC5
+
 }
 
 est --> UC1
@@ -18,7 +20,7 @@ admin --> UC1
 admin --> UC2
 admin --> UC3
 admin --> UC4
+UC5 --> admin
 UC1 --> cajero
-
-
-@enduml
+UC3 --> cajero
+@endumlt
